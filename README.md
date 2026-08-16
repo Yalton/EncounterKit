@@ -29,6 +29,24 @@ case.
 and clean play, drains over time, and drops hard when the player is hit. It scales
 the next encounter and can buy reinforcements mid-fight.
 
+## Install
+
+The repository is private, so whoever installs it needs access to
+`repo.billbert.co`.
+
+As a submodule, if you want `git pull` to bring updates:
+
+```bash
+git submodule add git@repo.billbert.co:yalt/EncounterKit.git addons/EncounterKit
+```
+
+Or copy the folder into `res://addons/EncounterKit/`. There is no build step and no
+dependencies, so a plain copy works exactly as well and is easier to edit in
+place — which the porting caveats below assume you may want to.
+
+If you already committed the folder inline, `git rm -r --cached addons/EncounterKit`
+first; `git submodule add` refuses a path that is already in the index.
+
 ## API
 
 ```csharp
