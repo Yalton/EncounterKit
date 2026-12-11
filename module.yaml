@@ -1,6 +1,6 @@
 name: EncounterKit
 ecosystem: godot-csharp
-version: 0.1.0
+version: 0.1.1
 summary: "Budgeted enemy wave planning with difficulty curves, archetype variety and a heat meter."
 replaces:
   - "spawning enemy waves on a point budget"
@@ -10,7 +10,9 @@ replaces:
 install: "git submodule add git@repo.billbert.co:artifactory/EncounterKit.git addons/EncounterKit"
 setup: []
 entry:
-  - "EncounterPlanner.Plan HeatMeter ArchetypeDiversity"
+  - "EncounterPlanner.Plan"
+  - "HeatMeter"
+  - "ArchetypeDiversity"
 liveness: "[EncounterKit] live"
 docs: README.md
 example: README.md#wiring
