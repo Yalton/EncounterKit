@@ -15,6 +15,9 @@ namespace EncounterKit;
 /// </remarks>
 public sealed class ArchetypeDiversity
 {
+    /// <summary>Creates one. The first kit object in a process prints the liveness marker.</summary>
+    public ArchetypeDiversity() => KitLive.Announce();
+
     private readonly List<string> _recentInEncounter = new();
     private readonly List<string> _recentAcrossEncounters = new();
 

@@ -15,8 +15,9 @@ Dependency-free, and Godot-free in fact — nothing here has `using Godot`.
 | `EncounterPlanner.cs` | Budget curve, chunk planning, weighted filling. |
 | `HeatMeter.cs` | `HeatSettings`, `HeatMeter` — the adaptive difficulty meter. |
 | `ArchetypeDiversity.cs` | Repeat penalties within and across encounters. |
+| `KitLive.cs` | Prints the `[EncounterKit] live` marker once per process. |
 
-No `Log.cs`: nothing here logs.
+No `Log.cs`: the only output is the one-time liveness marker.
 
 ## The idea
 
@@ -31,21 +32,50 @@ the next encounter and can buy reinforcements mid-fight.
 
 ## Install
 
-The repository is private, so whoever installs it needs access to
-`repo.billbert.co`.
-
-As a submodule, if you want `git pull` to bring updates:
-
 ```bash
-git submodule add git@repo.billbert.co:yalt/EncounterKit.git addons/EncounterKit
+git submodule add git@repo.billbert.co:artifactory/EncounterKit.git addons/EncounterKit
 ```
 
-Or copy the folder into `res://addons/EncounterKit/`. There is no build step and no
-dependencies, so a plain copy works exactly as well and is easier to edit in
-place — which the porting caveats below assume you may want to.
+Submodule only: do not copy or edit the kit's files. If you already committed the
+folder inline, `git rm -r --cached addons/EncounterKit` first; `git submodule add`
+refuses a path that is already in the index.
 
-If you already committed the folder inline, `git rm -r --cached addons/EncounterKit`
-first; `git submodule add` refuses a path that is already in the index.
+## Wiring
+
+No autoload and no setup step. Plan each wave from your roster and spawn what
+the plan says; keep one `HeatMeter` for the run:
+
+```csharp
+using Godot;
+using EncounterKit;
+
+public partial class WaveDirector : Node
+{
+    private static readonly ArchetypeDef[] Roster =
+    {
+        new("grunt", Cost: 10, Weight: 10),
+        new("brute", Cost: 50, Weight: 10, MinDifficulty: 3),
+    };
+    private readonly HeatMeter _heat = new();   // first kit object prints "[EncounterKit] live"
+    private readonly RandomNumberGenerator _rng = new();
+    private int _wave;
+
+    public void StartNextWave()
+    {
+        _wave++;
+        foreach (var chunk in EncounterPlanner.Plan(_wave, Roster, _rng.RandiRange,
+                                                    multiplier: _heat.Multiplier()))
+            GD.Print($"at {chunk.AtSeconds}s spawn {string.Join(", ", chunk.Picks)}");
+    }
+
+    public override void _Process(double delta) => _heat.Tick(delta);
+}
+```
+
+Running the game prints `[EncounterKit] live` once, when the first kit object is
+created or `EncounterPlanner` is first used. The kit has no Godot dependency, so
+it writes the marker with `System.Console.WriteLine`, which lands on the same
+stdout as `GD.Print`.
 
 ## API
 

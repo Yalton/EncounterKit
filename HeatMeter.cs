@@ -57,6 +57,7 @@ public sealed class HeatMeter
 
     public HeatMeter(HeatSettings settings = default)
     {
+        KitLive.Announce();
         _settings = settings.Equals(default(HeatSettings)) ? HeatSettings.Default : settings;
     }
 

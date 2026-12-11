@@ -20,6 +20,9 @@ namespace EncounterKit;
 /// </remarks>
 public static class EncounterPlanner
 {
+    // The first use of any kit type prints the liveness marker.
+    static EncounterPlanner() => KitLive.Announce();
+
     /// <summary>
     /// Points an encounter is worth at <paramref name="step"/>.
     /// </summary>

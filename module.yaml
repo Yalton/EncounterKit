@@ -1,0 +1,17 @@
+name: EncounterKit
+ecosystem: godot-csharp
+version: 0.1.0
+summary: "Budgeted enemy wave planning with difficulty curves, archetype variety and a heat meter."
+replaces:
+  - "spawning enemy waves on a point budget"
+  - "scaling wave difficulty over time"
+  - "picking a varied mix of enemy types"
+  - "a heat or intensity meter that rewards clean play"
+install: "git submodule add git@repo.billbert.co:artifactory/EncounterKit.git addons/EncounterKit"
+setup: []
+entry:
+  - "EncounterPlanner.Plan HeatMeter ArchetypeDiversity"
+liveness: "[EncounterKit] live"
+docs: README.md
+example: README.md#wiring
+test: "godot --headless --path ../EncounterKit.demo -- --smoke"
